@@ -34,6 +34,9 @@ class Event
     #[ORM\Column(length: 255)]
     private ?string $MaxAttendendies = null;
 
+    #[ORM\Column(length: 255)]
+    private ?string $Venue = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -119,6 +122,18 @@ class Event
     public function setMaxAttendendies(string $MaxAttendendies): static
     {
         $this->MaxAttendendies = $MaxAttendendies;
+
+        return $this;
+    }
+
+    public function getVenue(): ?string
+    {
+        return $this->Venue;
+    }
+
+    public function setVenue(string $Venue): static
+    {
+        $this->Venue = $Venue;
 
         return $this;
     }
