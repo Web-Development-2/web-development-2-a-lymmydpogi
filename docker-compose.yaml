@@ -1,7 +1,6 @@
 services:
   mysql:
     image: mysql:8.0
-    container_name: mysql_container
     restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
@@ -9,17 +8,16 @@ services:
       MYSQL_USER: ${MYSQL_USER}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     ports:
-      - "3307:3306"
+      - "3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
     networks:
-      - WEBAPP_network
-
+      - fdmsdb_network
+    
   phpmyadmin:
     image: phpmyadmin/phpmyadmin
-    container_name: phpmyadmin_container
     restart: unless-stopped
-    environment: 
+    environment:
       PMA_HOST: mysql
       PMA_USER: ${MYSQL_USER}
       PMA_PASSWORD: ${MYSQL_PASSWORD}
@@ -28,10 +26,10 @@ services:
     depends_on:
       - mysql
     networks:
-      - WEBAPP_network
+      - fdmsdb_network
 
 volumes:
   mysql_data:
 
 networks:
-  WEBAPP_network:
+  fdmsdb_network:
